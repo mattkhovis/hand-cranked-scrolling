@@ -92,6 +92,14 @@
 
 ---
 
+## Security & Privacy Note
+
+This extension requires broad permissions (including access to all URLs) in order to overlay the crank on any webpage. No user data is collected, stored, or transmitted outside your browser. All settings are stored locally using Chrome's extension storage. The codebase contains no analytics, tracking, or network requests.
+
+If you have questions or concerns about permissions, please review the code or open an issue.
+
+---
+
 ## Credits
 
 Created by Matt Hovis.
