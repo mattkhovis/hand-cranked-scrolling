@@ -1,0 +1,86 @@
+const DEFAULT_SETTINGS = {
+  enabled: true,
+  size: 180,
+  left: 18,
+  top: 18,
+};
+
+const elements = {
+  enabled: document.getElementById('enabled'),
+  size: document.getElementById('size'),
+  left: document.getElementById('left'),
+  top: document.getElementById('top'),
+  sizeValue: document.getElementById('sizeValue'),
+  leftValue: document.getElementById('leftValue'),
+  topValue: document.getElementById('topValue'),
+  save: document.getElementById('save'),
+};
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function loadSettings() {
+  return new Promise((resolve) => {
+    chrome.storage.local.get(DEFAULT_SETTINGS, (stored) => {
+      resolve({ ...DEFAULT_SETTINGS, ...stored });
+    });
+  });
+}
+
+function saveSettings(settings) {
+  return new Promise((resolve) => {
+    chrome.storage.local.set(settings, resolve);
+  });
+}
+
+function sendUpdate(settings) {
+  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+    const [tab] = tabs;
+    if (!tab?.id) {
+      return;
+    }
+
+    chrome.tabs.sendMessage(tab.id, {
+      type: 'hcf:update-settings',
+      settings,
+    });
+  });
+}
+
+function syncOutputs() {
+  elements.sizeValue.value = `${elements.size.value}px`;
+  elements.leftValue.value = `${elements.left.value}%`;
+  elements.topValue.value = `${elements.top.value}%`;
+}
+
+async function persistAndBroadcast() {
+  const settings = {
+    enabled: elements.enabled.checked,
+    size: clamp(Number(elements.size.value), 120, 320),
+    left: clamp(Number(elements.left.value), 0, 100),
+    top: clamp(Number(elements.top.value), 0, 100),
+  };
+
+  await saveSettings(settings);
+  sendUpdate(settings);
+  syncOutputs();
+}
+
+async function init() {
+  const settings = await loadSettings();
+
+  elements.enabled.checked = settings.enabled;
+  elements.size.value = settings.size;
+  elements.left.value = settings.left;
+  elements.top.value = settings.top;
+  syncOutputs();
+
+  elements.enabled.addEventListener('change', persistAndBroadcast);
+  elements.size.addEventListener('input', syncOutputs);
+  elements.left.addEventListener('input', syncOutputs);
+  elements.top.addEventListener('input', syncOutputs);
+  elements.save.addEventListener('click', persistAndBroadcast);
+}
+
+init();

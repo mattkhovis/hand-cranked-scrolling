@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "The Hand-Cranked Scrolling",
+  "version": "1.0.0",
+  "description": "A deliberately inconvenient browser overlay that scrolls only when you crank it.",
+  "action": {
+    "default_title": "The Hand-Cranked Scrolling",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

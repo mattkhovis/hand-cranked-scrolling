@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Hand-Cranked Scrolling</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header>
+        <p class="eyebrow">The Hand-Cranked Scrolling</p>
+        <h1>Crank overlay</h1>
+        <p class="lede">Enable the crank on the current page, then set its size and starting position.</p>
+      </header>
+
+      <label class="toggle-row">
+        <span>Enabled</span>
+        <input id="enabled" type="checkbox" />
+      </label>
+
+      <label>
+        <span>Crank size</span>
+        <input id="size" type="range" min="120" max="320" step="4" />
+        <output id="sizeValue"></output>
+      </label>
+
+      <label>
+        <span>Horizontal position</span>
+        <input id="left" type="range" min="0" max="100" step="1" />
+        <output id="leftValue"></output>
+      </label>
+
+      <label>
+        <span>Vertical position</span>
+        <input id="top" type="range" min="0" max="100" step="1" />
+        <output id="topValue"></output>
+      </label>
+
+      <button id="save" type="button">Save to page</button>
+      <p class="note">Move the crank by dragging its header. Resize it from the corner. Releasing the wheel always lets it slip back upward.</p>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
