@@ -4,11 +4,15 @@
     size: 180,
     left: 18,
     top: 18,
+    slipSpeed: 3,
   };
 
   const SCROLL_PER_DEGREE = 3.2;
-  const SLIP_DEGREES_PER_FRAME = 2.5; // How much the crank turns per slip frame (counterclockwise)
-  const SLIP_PER_FRAME = 8;
+  const SLIP_DEGREES_PER_FRAME_BASE = 2.5;
+  const SLIP_PER_FRAME_BASE = 8;
+
+  function slipPx() { return (state.settings.slipSpeed / 3) * SLIP_PER_FRAME_BASE; }
+  function slipDeg() { return (state.settings.slipSpeed / 3) * SLIP_DEGREES_PER_FRAME_BASE; }
   const MIN_SIZE = 120;
   const MAX_SIZE = 320;
 
@@ -166,13 +170,13 @@
       }
 
       // Always animate crank counterclockwise (slip), even if crank is being held
-      state.wheelAngle -= SLIP_DEGREES_PER_FRAME;
+      state.wheelAngle -= slipDeg();
       if (state.angleRing) {
         state.angleRing.style.transform = `rotate(${state.wheelAngle}deg)`;
       }
 
       // Always slip the page up, even if crank is being held
-      const nextY = Math.max(0, window.scrollY - SLIP_PER_FRAME);
+      const nextY = Math.max(0, window.scrollY - slipPx());
       if (nextY === window.scrollY) {
         state.slipFrame = 0;
         if (state.settings.enabled) {
@@ -187,7 +191,7 @@
       }
 
       window.scrollTo({ top: nextY, behavior: 'auto' });
-      state.status.textContent = 'slipping';
+      if (state.status) state.status.textContent = 'slipping';
       state.slipFrame = requestAnimationFrame(step);
     };
 
@@ -352,16 +356,16 @@
         state.angleRing.style.transform = `rotate(${state.wheelAngle}deg)`;
       }
       window.scrollBy({ top: delta * SCROLL_PER_DEGREE, behavior: 'auto' });
-      state.status.textContent = 'cranking';
+      if (state.status) state.status.textContent = 'cranking';
       state.skipSlipThisFrame = true;
     } else if (delta < -0.01) {
       // If user turns counterclockwise, combine with slip
-      state.wheelAngle += delta - SLIP_DEGREES_PER_FRAME;
+      state.wheelAngle += delta - slipDeg();
       if (state.angleRing) {
         state.angleRing.style.transform = `rotate(${state.wheelAngle}deg)`;
       }
-      window.scrollBy({ top: delta * SCROLL_PER_DEGREE - SLIP_PER_FRAME, behavior: 'auto' });
-      state.status.textContent = 'cranking';
+      window.scrollBy({ top: delta * SCROLL_PER_DEGREE - slipPx(), behavior: 'auto' });
+      if (state.status) state.status.textContent = 'cranking';
       state.skipSlipThisFrame = true;
     } else {
       // No movement, let slip run as normal
