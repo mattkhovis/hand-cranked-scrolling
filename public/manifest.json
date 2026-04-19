@@ -7,6 +7,9 @@
     "default_title": "The Hand-Cranked Scrolling",
     "default_popup": "popup.html"
   },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'"
+  },
   "permissions": ["storage", "activeTab"],
   "host_permissions": ["<all_urls>"],
   "content_scripts": [

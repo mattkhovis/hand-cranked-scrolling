@@ -12,6 +12,8 @@
   const MIN_SIZE = 120;
   const MAX_SIZE = 320;
 
+  const BLOCKED_SCROLL_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Spacebar']);
+
   const state = {
     settings: { ...DEFAULT_SETTINGS },
     host: null,
@@ -28,6 +30,7 @@
     lastAngle: 0,
     wheelAngle: 0,
     slipFrame: 0,
+    slipTimeoutId: null,
     isSpinning: false,
     isMovingPanel: false,
     isResizingPanel: false,
@@ -37,7 +40,7 @@
     sizePointerStartX: 0,
     sizePointerStartY: 0,
     nativeStyles: null,
-    crankMovedRecently: false, // Track if crank was moved in last frame
+    skipSlipThisFrame: false,
   };
 
   function clamp(value, min, max) {
@@ -90,6 +93,8 @@
   function stopSlip() {
     cancelAnimationFrame(state.slipFrame);
     state.slipFrame = 0;
+    clearTimeout(state.slipTimeoutId);
+    state.slipTimeoutId = null;
   }
 
   function lockNativeScroll() {
@@ -139,9 +144,7 @@
       return;
     }
 
-    const blockedKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ', 'Spacebar']);
-
-    if (blockedKeys.has(event.key)) {
+    if (BLOCKED_SCROLL_KEYS.has(event.key)) {
       event.preventDefault();
     }
   }
@@ -172,9 +175,9 @@
       const nextY = Math.max(0, window.scrollY - SLIP_PER_FRAME);
       if (nextY === window.scrollY) {
         state.slipFrame = 0;
-        // Failsafe: auto-restart slip after 500ms if enabled
         if (state.settings.enabled) {
-          setTimeout(() => {
+          state.slipTimeoutId = setTimeout(() => {
+            state.slipTimeoutId = null;
             if (state.slipFrame === 0 && state.settings.enabled) {
               startSlip();
             }
@@ -605,13 +608,18 @@
       }
     });
 
-    window.addEventListener('beforeunload', restoreNativeScroll);
-
-    window.addEventListener('resize', () => {
+    function handleResize() {
       const pixels = settingsToPixels(state.settings);
       state.panel.style.width = `${pixels.size}px`;
       state.panel.style.height = `${pixels.size}px`;
       setPanelPosition(parseFloat(state.panel.style.left) || pixels.left, parseFloat(state.panel.style.top) || pixels.top);
+    }
+
+    window.addEventListener('resize', handleResize);
+
+    window.addEventListener('beforeunload', () => {
+      restoreNativeScroll();
+      window.removeEventListener('resize', handleResize);
     });
   }
 
