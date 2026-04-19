@@ -5,6 +5,12 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-extension.mjs",
-    "test": "node scripts/test-extension.mjs"
+    "test": "node scripts/test-extension.mjs",
+    "record-demo": "node scripts/record-demo.mjs"
+  },
+  "devDependencies": {
+    "gif-encoder-2": "^1.0.5",
+    "pngjs": "^7.0.0",
+    "puppeteer": "^24.41.0"
   }
 }
