@@ -428,14 +428,19 @@
           position: fixed;
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: 8px;
           width: 180px;
           height: 180px;
-          padding: 10px;
-          border-radius: 24px;
-          border: 1px solid rgba(255, 228, 171, 0.18);
-          background: linear-gradient(180deg, rgba(54, 38, 23, 0.94), rgba(18, 12, 8, 0.96));
-          box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+          padding: 10px 10px 8px;
+          border-radius: 26px;
+          border: 1px solid rgba(255, 228, 171, 0.16);
+          background:
+            radial-gradient(ellipse at 50% 0%, rgba(255, 188, 66, 0.07), transparent 60%),
+            linear-gradient(180deg, rgba(58, 40, 22, 0.96) 0%, rgba(14, 10, 6, 0.97) 100%);
+          box-shadow:
+            0 28px 90px rgba(0, 0, 0, 0.55),
+            0 2px 0 rgba(255, 228, 171, 0.06) inset,
+            0 0 0 1px rgba(0, 0, 0, 0.4);
           color: #f5efe4;
           pointer-events: auto;
           touch-action: none;
@@ -446,89 +451,148 @@
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 8px;
-          padding: 4px 6px 0;
+          gap: 6px;
+          padding: 2px 5px 0;
           cursor: move;
           font-family: 'Trebuchet MS', 'Gill Sans', sans-serif;
-          font-size: 11px;
-          letter-spacing: 0.18em;
+          font-size: 10px;
+          letter-spacing: 0.2em;
           text-transform: uppercase;
-          color: rgba(255, 230, 194, 0.76);
+          color: rgba(255, 228, 171, 0.55);
         }
-        .status { letter-spacing: 0.12em; }
+        .header-title {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .status {
+          letter-spacing: 0.1em;
+          color: rgba(255, 228, 171, 0.45);
+          white-space: nowrap;
+          transition: color 200ms;
+        }
+        .status::before {
+          content: '';
+          display: inline-block;
+          width: 5px;
+          height: 5px;
+          border-radius: 50%;
+          background: rgba(255, 228, 171, 0.35);
+          margin-right: 4px;
+          vertical-align: middle;
+          margin-bottom: 1px;
+          transition: background 200ms, box-shadow 200ms;
+        }
         .crank {
           position: relative;
           flex: 1;
           border: 0;
           border-radius: 50%;
           background:
-            radial-gradient(circle at 50% 42%, rgba(255, 224, 157, 0.16), rgba(18, 13, 9, 0.9) 68%);
+            radial-gradient(circle at 50% 38%, rgba(255, 220, 140, 0.1), transparent 62%),
+            radial-gradient(circle at 50% 50%, rgba(24, 17, 10, 0.95), rgba(10, 7, 4, 0.98));
           display: grid;
           place-items: center;
           padding: 0;
           cursor: grab;
           touch-action: none;
+          transition: background 200ms;
         }
         .crank:active { cursor: grabbing; }
+        .crank:hover {
+          background:
+            radial-gradient(circle at 50% 38%, rgba(255, 220, 140, 0.14), transparent 62%),
+            radial-gradient(circle at 50% 50%, rgba(28, 20, 12, 0.95), rgba(10, 7, 4, 0.98));
+        }
         .ring {
           position: relative;
           width: 76%;
           height: 76%;
           border-radius: 50%;
-          border: 2px solid rgba(255, 228, 171, 0.22);
+          border: 1.5px solid rgba(255, 228, 171, 0.2);
           box-shadow:
-            inset 0 0 0 16px rgba(255, 255, 255, 0.02),
-            inset 0 0 32px rgba(255, 186, 66, 0.08);
+            inset 0 0 28px rgba(255, 186, 66, 0.07),
+            0 0 0 1px rgba(0, 0, 0, 0.3);
           transition: transform 40ms linear;
+        }
+        .ring::before {
+          content: '';
+          position: absolute;
+          inset: -5px;
+          border-radius: 50%;
+          background: repeating-conic-gradient(
+            rgba(255, 228, 171, 0.18) 0deg 2deg,
+            transparent 2deg 30deg
+          );
+          pointer-events: none;
         }
         .spoke {
           position: absolute;
           left: 50%;
           top: 50%;
-          width: 40%;
-          height: 8px;
+          width: 38%;
+          height: 6px;
           border-radius: 999px;
-          background: linear-gradient(90deg, #f7d18c, #7a4c1d);
+          background: linear-gradient(90deg, rgba(247, 209, 140, 0.9), rgba(100, 58, 18, 0.7));
           transform-origin: 0 50%;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
         }
-        .top { transform: translate(0, -50%) rotate(0deg); }
-        .right { transform: translate(0, -50%) rotate(90deg); }
+        .top    { transform: translate(0, -50%) rotate(0deg); }
+        .right  { transform: translate(0, -50%) rotate(90deg); }
         .bottom { transform: translate(0, -50%) rotate(180deg); }
-        .left { transform: translate(0, -50%) rotate(270deg); }
+        .left   { transform: translate(0, -50%) rotate(270deg); }
         .core {
           position: absolute;
           inset: 50%;
-          width: 64px;
-          height: 64px;
-          margin: -32px;
+          width: 58px;
+          height: 58px;
+          margin: -29px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(255, 239, 206, 0.86), rgba(178, 122, 41, 0.92));
-          box-shadow: 0 0 0 6px rgba(255, 229, 170, 0.12);
-          color: #1f140a;
+          background: radial-gradient(circle at 40% 34%, rgba(255, 244, 218, 0.92), rgba(172, 116, 32, 0.95));
+          box-shadow:
+            0 0 0 4px rgba(255, 229, 170, 0.1),
+            0 0 0 7px rgba(255, 229, 170, 0.05),
+            0 3px 10px rgba(0, 0, 0, 0.5);
+          color: rgba(30, 18, 6, 0.85);
           display: grid;
           place-items: center;
-          font-size: 22px;
+          font-size: 20px;
         }
         .resize {
           position: absolute;
-          right: 6px;
-          bottom: 6px;
-          width: 18px;
-          height: 18px;
-          border-radius: 6px;
-          background: rgba(255, 229, 170, 0.9);
+          right: 7px;
+          bottom: 7px;
+          width: 20px;
+          height: 20px;
+          border-radius: 7px;
+          background: rgba(255, 229, 170, 0.08);
+          border: 1px solid rgba(255, 229, 170, 0.2);
           cursor: nwse-resize;
+          display: grid;
+          place-items: center;
+          color: rgba(255, 229, 170, 0.55);
+          font-size: 11px;
+          line-height: 1;
+          transition: background 160ms, border-color 160ms;
+        }
+        .resize:hover {
+          background: rgba(255, 229, 170, 0.15);
+          border-color: rgba(255, 229, 170, 0.38);
         }
         .hint {
           font-family: 'Trebuchet MS', 'Gill Sans', sans-serif;
-          font-size: 11px;
-          letter-spacing: 0.06em;
-          color: rgba(245, 239, 228, 0.72);
+          font-size: 10px;
+          letter-spacing: 0.04em;
+          color: rgba(245, 239, 228, 0.35);
           text-align: center;
+          line-height: 1.4;
         }
       </style>
       <div class="panel">
-        <div class="header"><span>Hand-cranked feed</span><span class="status">ready</span></div>
+        <div class="header">
+          <span class="header-title">Hand-cranked</span>
+          <span class="status">ready</span>
+        </div>
         <button class="crank" type="button" aria-label="Crank the page">
           <div class="ring">
             <span class="spoke top"></span>
@@ -538,8 +602,8 @@
             <div class="core">↻</div>
           </div>
         </button>
-        <div class="hint">Drag header to move. Drag corner to resize.</div>
-        <div class="resize" aria-label="Resize crank" role="presentation"></div>
+        <div class="hint">Drag header · drag corner to resize</div>
+        <div class="resize" aria-label="Resize crank" role="presentation">⤡</div>
       </div>
     `;
 
