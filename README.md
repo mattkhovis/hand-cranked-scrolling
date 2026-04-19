@@ -1,8 +1,6 @@
 
 [![Build](https://img.shields.io/badge/build-passing-brightgreen)](https://shields.io/)
-[![License](https://img.shields.io/github/license/matthovis/Hand-Cranked-Scrolling)](LICENSE)
-[![Version](https://img.shields.io/github/package-json/v/matthovis/Hand-Cranked-Scrolling)](package.json)
-[![Issues](https://img.shields.io/github/issues/matthovis/Hand-Cranked-Scrolling)](https://github.com/matthovis/Hand-Cranked-Scrolling/issues)
+
 
 # The Hand-Cranked Scrolling
 
@@ -91,14 +89,9 @@
 - `npm run build` — Build the extension for distribution.
 - `npm run test` — Run extension tests (if implemented).
 
----
-
-## License
-
-MIT License. See [LICENSE](LICENSE) if present.
 
 ---
 
 ## Credits
 
-Created by [your name or team].
+Created by Matt Hovis.
