@@ -1,3 +1,9 @@
+
+[![Build](https://img.shields.io/badge/build-passing-brightgreen)](https://shields.io/)
+[![License](https://img.shields.io/github/license/matthovis/Hand-Cranked-Scrolling)](LICENSE)
+[![Version](https://img.shields.io/github/package-json/v/matthovis/Hand-Cranked-Scrolling)](package.json)
+[![Issues](https://img.shields.io/github/issues/matthovis/Hand-Cranked-Scrolling)](https://github.com/matthovis/Hand-Cranked-Scrolling/issues)
+
 # The Hand-Cranked Scrolling
 
 >A deliberately inconvenient browser extension that overlays a hand-crank on webpages. Turning the crank scrolls the page; stopping lets the page slip back upward.
