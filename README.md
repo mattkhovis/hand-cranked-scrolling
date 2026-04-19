@@ -2,7 +2,7 @@
 [![Build](https://img.shields.io/badge/build-passing-brightgreen)](https://shields.io/)
 
 
-# The Hand-Cranked Scrolling
+# Hand-Cranked Scrolling
 
 >A deliberately inconvenient browser extension that overlays a hand-crank on webpages. Turning the crank scrolls the page; stopping lets the page slip back upward.
 
