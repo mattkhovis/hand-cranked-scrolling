@@ -3,9 +3,19 @@
   "name": "The Hand-Cranked Scrolling",
   "version": "1.0.0",
   "description": "A deliberately inconvenient browser overlay that scrolls only when you crank it.",
+  "icons": {
+    "16": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  },
   "action": {
     "default_title": "The Hand-Cranked Scrolling",
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon.svg",
+      "48": "icons/icon.svg",
+      "128": "icons/icon.svg"
+    }
   },
   "content_security_policy": {
     "extension_pages": "default-src 'self'"

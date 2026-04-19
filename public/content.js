@@ -426,102 +426,57 @@
         :host, * { box-sizing: border-box; }
         .panel {
           position: fixed;
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
           width: 180px;
           height: 180px;
-          padding: 10px 10px 8px;
-          border-radius: 26px;
-          border: 1px solid rgba(255, 228, 171, 0.16);
-          background:
-            radial-gradient(ellipse at 50% 0%, rgba(255, 188, 66, 0.07), transparent 60%),
-            linear-gradient(180deg, rgba(58, 40, 22, 0.96) 0%, rgba(14, 10, 6, 0.97) 100%);
-          box-shadow:
-            0 28px 90px rgba(0, 0, 0, 0.55),
-            0 2px 0 rgba(255, 228, 171, 0.06) inset,
-            0 0 0 1px rgba(0, 0, 0, 0.4);
-          color: #f5efe4;
+          border-radius: 50%;
           pointer-events: auto;
           touch-action: none;
           user-select: none;
         }
         .panel[data-enabled='false'] { display: none; }
-        .header {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 6px;
-          padding: 2px 5px 0;
-          cursor: move;
-          font-family: 'Trebuchet MS', 'Gill Sans', sans-serif;
-          font-size: 10px;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
-          color: rgba(255, 228, 171, 0.55);
-        }
-        .header-title {
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-        .status {
-          letter-spacing: 0.1em;
-          color: rgba(255, 228, 171, 0.45);
-          white-space: nowrap;
-          transition: color 200ms;
-        }
-        .status::before {
-          content: '';
-          display: inline-block;
-          width: 5px;
-          height: 5px;
-          border-radius: 50%;
-          background: rgba(255, 228, 171, 0.35);
-          margin-right: 4px;
-          vertical-align: middle;
-          margin-bottom: 1px;
-          transition: background 200ms, box-shadow 200ms;
-        }
         .crank {
-          position: relative;
-          flex: 1;
+          position: absolute;
+          inset: 0;
           border: 0;
           border-radius: 50%;
           background:
-            radial-gradient(circle at 50% 38%, rgba(255, 220, 140, 0.1), transparent 62%),
-            radial-gradient(circle at 50% 50%, rgba(24, 17, 10, 0.95), rgba(10, 7, 4, 0.98));
+            radial-gradient(circle at 50% 38%, rgba(255, 220, 140, 0.12), transparent 58%),
+            radial-gradient(circle at 50% 50%, rgba(22, 15, 8, 0.92), rgba(8, 5, 2, 0.94));
+          box-shadow:
+            0 0 0 1.5px rgba(255, 228, 171, 0.18),
+            0 20px 60px rgba(0, 0, 0, 0.5),
+            inset 0 1px 0 rgba(255, 228, 171, 0.08);
           display: grid;
           place-items: center;
           padding: 0;
           cursor: grab;
           touch-action: none;
-          transition: background 200ms;
+          transition: box-shadow 200ms;
         }
         .crank:active { cursor: grabbing; }
         .crank:hover {
-          background:
-            radial-gradient(circle at 50% 38%, rgba(255, 220, 140, 0.14), transparent 62%),
-            radial-gradient(circle at 50% 50%, rgba(28, 20, 12, 0.95), rgba(10, 7, 4, 0.98));
+          box-shadow:
+            0 0 0 1.5px rgba(255, 228, 171, 0.28),
+            0 24px 70px rgba(0, 0, 0, 0.55),
+            0 0 24px rgba(212, 148, 30, 0.12),
+            inset 0 1px 0 rgba(255, 228, 171, 0.1);
         }
         .ring {
           position: relative;
-          width: 76%;
-          height: 76%;
+          width: 72%;
+          height: 72%;
           border-radius: 50%;
-          border: 1.5px solid rgba(255, 228, 171, 0.2);
-          box-shadow:
-            inset 0 0 28px rgba(255, 186, 66, 0.07),
-            0 0 0 1px rgba(0, 0, 0, 0.3);
+          border: 1.5px solid rgba(255, 228, 171, 0.22);
+          box-shadow: inset 0 0 24px rgba(255, 186, 66, 0.07);
           transition: transform 40ms linear;
         }
         .ring::before {
           content: '';
           position: absolute;
-          inset: -5px;
+          inset: -6px;
           border-radius: 50%;
           background: repeating-conic-gradient(
-            rgba(255, 228, 171, 0.18) 0deg 2deg,
+            rgba(255, 228, 171, 0.2) 0deg 2deg,
             transparent 2deg 30deg
           );
           pointer-events: none;
@@ -533,9 +488,9 @@
           width: 38%;
           height: 6px;
           border-radius: 999px;
-          background: linear-gradient(90deg, rgba(247, 209, 140, 0.9), rgba(100, 58, 18, 0.7));
+          background: linear-gradient(90deg, rgba(248, 214, 148, 0.92), rgba(96, 54, 14, 0.65));
           transform-origin: 0 50%;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
         }
         .top    { transform: translate(0, -50%) rotate(0deg); }
         .right  { transform: translate(0, -50%) rotate(90deg); }
@@ -544,55 +499,67 @@
         .core {
           position: absolute;
           inset: 50%;
-          width: 58px;
-          height: 58px;
-          margin: -29px;
+          width: 56px;
+          height: 56px;
+          margin: -28px;
           border-radius: 50%;
-          background: radial-gradient(circle at 40% 34%, rgba(255, 244, 218, 0.92), rgba(172, 116, 32, 0.95));
+          background: radial-gradient(circle at 38% 32%, rgba(255, 246, 222, 0.94), rgba(168, 112, 28, 0.96));
           box-shadow:
-            0 0 0 4px rgba(255, 229, 170, 0.1),
-            0 0 0 7px rgba(255, 229, 170, 0.05),
-            0 3px 10px rgba(0, 0, 0, 0.5);
-          color: rgba(30, 18, 6, 0.85);
+            0 0 0 5px rgba(255, 229, 170, 0.09),
+            0 0 0 9px rgba(255, 229, 170, 0.04),
+            0 3px 12px rgba(0, 0, 0, 0.55);
+          color: rgba(28, 16, 4, 0.8);
           display: grid;
           place-items: center;
           font-size: 20px;
         }
         .resize {
           position: absolute;
-          right: 7px;
-          bottom: 7px;
-          width: 20px;
-          height: 20px;
-          border-radius: 7px;
-          background: rgba(255, 229, 170, 0.08);
-          border: 1px solid rgba(255, 229, 170, 0.2);
+          right: 8px;
+          bottom: 8px;
+          width: 22px;
+          height: 22px;
+          border-radius: 50%;
+          background: rgba(255, 229, 170, 0.07);
+          border: 1px solid rgba(255, 229, 170, 0.18);
           cursor: nwse-resize;
           display: grid;
           place-items: center;
-          color: rgba(255, 229, 170, 0.55);
+          color: rgba(255, 229, 170, 0.45);
           font-size: 11px;
           line-height: 1;
-          transition: background 160ms, border-color 160ms;
+          transition: background 160ms, border-color 160ms, color 160ms;
         }
         .resize:hover {
-          background: rgba(255, 229, 170, 0.15);
-          border-color: rgba(255, 229, 170, 0.38);
+          background: rgba(255, 229, 170, 0.14);
+          border-color: rgba(255, 229, 170, 0.36);
+          color: rgba(255, 229, 170, 0.7);
         }
-        .hint {
-          font-family: 'Trebuchet MS', 'Gill Sans', sans-serif;
-          font-size: 10px;
-          letter-spacing: 0.04em;
-          color: rgba(245, 239, 228, 0.35);
-          text-align: center;
-          line-height: 1.4;
+        .drag {
+          position: absolute;
+          top: 10px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 2;
+          cursor: move;
+          display: flex;
+          gap: 4px;
+          align-items: center;
+          padding: 6px 10px;
+        }
+        .drag span {
+          display: block;
+          width: 4px;
+          height: 4px;
+          border-radius: 50%;
+          background: rgba(255, 229, 170, 0.35);
+          transition: background 160ms;
+        }
+        .drag:hover span {
+          background: rgba(255, 229, 170, 0.65);
         }
       </style>
       <div class="panel">
-        <div class="header">
-          <span class="header-title">Hand-cranked</span>
-          <span class="status">ready</span>
-        </div>
         <button class="crank" type="button" aria-label="Crank the page">
           <div class="ring">
             <span class="spoke top"></span>
@@ -602,7 +569,9 @@
             <div class="core">↻</div>
           </div>
         </button>
-        <div class="hint">Drag header · drag corner to resize</div>
+        <div class="drag" aria-label="Drag to move" role="presentation">
+          <span></span><span></span><span></span>
+        </div>
         <div class="resize" aria-label="Resize crank" role="presentation">⤡</div>
       </div>
     `;
@@ -612,9 +581,9 @@
     state.panel = state.root;
     state.crank = state.shadow.querySelector('.crank');
     state.angleRing = state.shadow.querySelector('.ring');
-    state.header = state.shadow.querySelector('.header');
+    state.header = state.shadow.querySelector('.drag');
     state.grabber = state.shadow.querySelector('.resize');
-    state.status = state.shadow.querySelector('.status');
+    state.status = null;
 
     state.header.addEventListener('pointerdown', beginPanelMove);
     window.addEventListener('pointermove', movePanel, true);
