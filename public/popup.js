@@ -46,10 +46,14 @@ function sendUpdate(settings) {
       return;
     }
 
-    chrome.tabs.sendMessage(tab.id, {
-      type: 'hcf:update-settings',
-      settings,
-    });
+    try {
+      chrome.tabs.sendMessage(tab.id, {
+        type: 'hcf:update-settings',
+        settings,
+      });
+    } catch {
+      // Content script may not be loaded on restricted pages.
+    }
   });
 }
 
@@ -89,6 +93,10 @@ async function init() {
   elements.left.addEventListener('input', syncOutputs);
   elements.top.addEventListener('input', syncOutputs);
   elements.slipSpeed.addEventListener('input', syncOutputs);
+  elements.size.addEventListener('change', persistAndBroadcast);
+  elements.left.addEventListener('change', persistAndBroadcast);
+  elements.top.addEventListener('change', persistAndBroadcast);
+  elements.slipSpeed.addEventListener('change', persistAndBroadcast);
   elements.save.addEventListener('click', persistAndBroadcast);
 }
 

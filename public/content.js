@@ -133,6 +133,7 @@
     document.documentElement.style.scrollbarWidth = state.nativeStyles.html.scrollbarWidth;
     document.body.style.overflow = state.nativeStyles.body.overflow;
     document.body.style.overscrollBehavior = state.nativeStyles.body.overscrollBehavior;
+    state.nativeStyles = null;
   }
 
   function blockNativeScroll(event) {
