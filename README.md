@@ -57,14 +57,12 @@
 ## Technical Overview
 
 - **Manifest v3:** Uses Chrome Extension Manifest v3.
-- **Content Script:** Injects a React-based UI overlay (`content.js`) into every page.
-- **Popup UI:** The popup (`popup.html`, `popup.js`) lets you control the crank’s state and settings.
+- **Content Script:** Injects a vanilla JS UI overlay (`content.js`) into every page using Shadow DOM.
+- **Popup UI:** The popup (`popup.html`, `popup.js`) lets you control the crank's state and settings.
 - **Settings Storage:** Uses `chrome.storage.local` for persistent settings.
-- **React & Vite:** Built with React, bundled by Vite.
 - **Key Files:**
   - `public/content.js`: Main overlay logic and UI.
   - `public/popup.html` / `public/popup.js`: Extension popup.
-  - `src/`: React components and styles.
   - `scripts/build-extension.mjs`: Build script.
 
 ---

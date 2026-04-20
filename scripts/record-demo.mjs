@@ -1,8 +1,8 @@
 import puppeteer from 'puppeteer';
 import GIFEncoder from 'gif-encoder-2';
 import { PNG } from 'pngjs';
-import { createWriteStream } from 'node:fs';
-import { writeFile, mkdir } from 'node:fs/promises';
+import { createWriteStream, statSync } from 'node:fs';
+import { writeFile, mkdir, unlink } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -263,8 +263,7 @@ await new Promise((res, rej) => {
 });
 
 // Clean up temp page
-import { unlink } from 'node:fs/promises';
 await unlink(DEMO_PAGE_PATH).catch(() => {});
 
-const sizeKb = Math.round((await import('node:fs')).statSync(outputPath).size / 1024);
+const sizeKb = Math.round(statSync(outputPath).size / 1024);
 console.log(`Done → assets/demo.gif (${sizeKb} KB, ${frames.length} frames)`);
